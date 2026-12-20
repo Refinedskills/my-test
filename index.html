@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hello, world!</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {
+      console.warn('Theme preference could not be loaded.', error);
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f6f2;
+      --foreground: #20231f;
+      --muted: #73786f;
+      --border: #dedfd8;
+      --accent: #d3ef8d;
+      --button: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --background: #171a17;
+        --foreground: #f4f4ed;
+        --muted: #a4aaa0;
+        --border: #3a4039;
+        --accent: #b7d77c;
+        --button: #242924;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #171a17;
+      --foreground: #f4f4ed;
+      --muted: #a4aaa0;
+      --border: #3a4039;
+      --accent: #b7d77c;
+      --button: #242924;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 200ms, color 200ms;
+    }
+
+    header, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px clamp(24px, 6vw, 80px);
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--button);
+      color: var(--foreground);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--muted); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    button svg { width: 16px; height: 16px; }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #88b54a;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4rem, 11vw, 9rem);
+      font-weight: 650;
+      letter-spacing: -0.075em;
+      line-height: 1;
+    }
+
+    h1 span { color: #86a94b; }
+
+    .intro {
+      max-width: 32rem;
+      margin: 26px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">hello<span aria-hidden="true">.</span></div>
+    <button id="theme-toggle" type="button" aria-label="Switch color theme">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+      </svg>
+      <span id="theme-label">Change theme</span>
+    </button>
+  </header>
+
+  <main>
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>A little place on the internet</p>
+      <h1>Hello, world<span>!</span></h1>
+      <p class="intro">A simple beginning. Make yourself at home and stay awhile.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>Made for the web.</span>
+    <span>Keep it simple.</span>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function currentTheme() {
+      return document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light');
+    }
+
+    function updateToggle() {
+      const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+      themeLabel.textContent = `${nextTheme === 'dark' ? 'Dark' : 'Light'} mode`;
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem('theme', nextTheme);
+      } catch (error) {
+        console.warn('Theme preference could not be saved.', error);
+      }
+      updateToggle();
+    });
+
+    systemTheme.addEventListener('change', updateToggle);
+    updateToggle();
+  </script>
+</body>
+</html>
